@@ -71,6 +71,26 @@ html,body{height:100%;background:var(--b);overflow:hidden;font-family:'Expo Arab
 .st .n{width:28px;height:28px;border-radius:50%;background:var(--b);color:#fff;font-weight:700;font-size:.82rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .chip{display:inline-flex;align-items:center;gap:5px;background:#f0f1f9;border-radius:8px;padding:2px 8px;font-weight:700;color:var(--b);font-size:.8rem;vertical-align:middle}
 .wide{width:100%;margin-top:10px;background:linear-gradient(135deg,#3a5af0,#2D2D99)}.later{display:block;width:100%;text-align:center;font:inherit;font-size:.82rem;color:#6b7090;background:none;border:0;margin-top:10px;cursor:pointer}
+
+/* gs146: نافذة تثبيت كبيرة */
+#promo{position:fixed;inset:0;z-index:8;display:none}#promo.show{display:block}
+#promo .dim{position:absolute;inset:0;background:rgba(15,18,70,.6);animation:fade .3s both}
+#promo .pk{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;background:#fff;color:#1d2264;border-radius:30px 30px 0 0;padding:0 0 calc(20px + env(safe-area-inset-bottom));overflow:hidden;animation:rise .45s cubic-bezier(.2,.9,.3,1) both;box-shadow:0 -14px 50px rgba(0,0,0,.3)}
+#promo .top{position:relative;background:linear-gradient(160deg,#3a5af0,#2D2D99 60%,#24247d);color:#fff;text-align:center;padding:30px 22px 26px}
+#promo .top:before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px}
+#promo .top>*{position:relative}
+#promo .ico{width:96px;height:96px;margin:0 auto 14px;border-radius:26px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.3);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(255,255,255,.06);animation:pop .7s .15s cubic-bezier(.2,.9,.3,1.3) both}
+#promo .ico img{width:62px;height:62px}
+#promo h2{font-size:1.35rem;font-weight:700;line-height:1.5}
+#promo .top p{font-size:.9rem;color:rgba(255,255,255,.85);margin-top:4px;line-height:1.7}
+#promo .bn{padding:18px 22px 4px}
+#promo .bi{display:flex;gap:12px;align-items:center;padding:9px 0;font-size:.92rem;line-height:1.6}
+#promo .bi i{width:40px;height:40px;border-radius:12px;background:#eef0fb;color:#2D2D99;display:grid;place-items:center;flex-shrink:0}
+#promo .bi b{display:block;font-size:.95rem}#promo .bi small{color:#6b7090;font-size:.8rem}
+#promo .cta{display:block;width:calc(100% - 44px);margin:12px 22px 0;font:inherit;font-weight:700;font-size:1.1rem;border:0;border-radius:16px;padding:16px;color:#1d1d3a;background:linear-gradient(100deg,#e2b062 40%,#f6dca8 50%,#e2b062 60%);background-size:300% 100%;animation:shine 2.6s linear infinite;box-shadow:0 10px 24px rgba(226,176,98,.45);cursor:pointer}
+@keyframes shine{from{background-position:100% 0}to{background-position:-200% 0}}
+#promo .later{margin-top:12px}
+#promo .copy{display:none;width:calc(100% - 44px);margin:10px 22px 0}
 </style>
 </head>
 <body>
@@ -96,6 +116,18 @@ html,body{height:100%;background:var(--b);overflow:hidden;font-family:'Expo Arab
   <button class="x" aria-label="إغلاق" onclick="closeInstall()">&times;</button>
 </div>
 
+
+<div id="promo"><div class="dim" onclick="closePromo(true)"></div><div class="pk">
+  <div class="top"><div class="ico"><img src="icons/logo-white.png" alt=""></div><h2>ثبّت تطبيق المؤسسة</h2><p id="pSub">منصتك في جيبك، بلمسة واحدة من شاشة هاتفك</p></div>
+  <div class="bn">
+    <div class="bi"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg></i><div><b>بلمسة من شاشة هاتفك</b><small>دون البحث عن الرابط كل مرة</small></div></div>
+    <div class="bi"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></i><div><b>تنبيهات فورية بكل جديد</b><small>البرامج، فرص العمل، والمبادرات التي تخصك</small></div></div>
+    <div class="bi"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></i><div><b>أسرع وبشاشة كاملة</b><small>دون شريط المتصفح</small></div></div>
+  </div>
+  <button class="cta" id="pGo" onclick="promoGo()">ثبّت التطبيق الآن</button>
+  <button class="btn copy" id="pCopy" onclick="copyLink()">نسخ الرابط</button>
+  <button class="later" onclick="closePromo(true)">لاحقًا</button>
+</div></div>
 <div id="guide"><div class="dim" onclick="closeGuide()"></div><div class="sheet"><div class="grab"></div>
   <div class="gh"><img src="icons/logo-white.png" alt=""><div><b>ثبّت التطبيق على هاتفك</b><small id="gOs"></small></div></div>
   <div id="gSteps"></div>
@@ -126,7 +158,7 @@ frame.addEventListener('load', function () { if (frame.src) { loaded = true; if 
 window.addEventListener('message', function (e) {
   if (!/\.googleusercontent\.com$|^https:\/\/script\.google\.com$/.test(e.origin || '')) return;
   if (e.data && e.data.qarari === 'ready') setTimeout(hideSplash, Math.max(0, 2600 - (Date.now() - T0)));
-  if (e.data && e.data.qarari === 'install') { if (typeof openGuide === 'function') openGuide(); }   // زر «ثبّت التطبيق» من داخل المنصة
+  if (e.data && e.data.qarari === 'install') { if (typeof openPromo === 'function') openPromo(); }   // زر «ثبّت التطبيق» من داخل المنصة
 });
 setTimeout(function () { if (navigator.onLine) hideSplash(); }, 25000);   // احتياط
 (function () {
@@ -151,7 +183,7 @@ var IC = {
   plus: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>'
 };
 function snoozed() { try { return Date.now() < Number(localStorage.getItem('qi_snooze') || 0); } catch (e) { return false; } }
-function snooze() { try { localStorage.setItem('qi_snooze', String(Date.now() + 5 * 864e5)); } catch (e) {} }
+function snooze() { try { localStorage.setItem('qi_snooze', String(Date.now() + 2 * 864e5)); } catch (e) {} }
 function closeInstall() { box.classList.remove('show'); snooze(); }
 function steps(L) { return L.map(function (t, i) { return '<div class="st"><span class="n">' + (i + 1) + '</span><span>' + t + '</span></div>'; }).join(''); }
 function openGuide() {
@@ -185,14 +217,32 @@ function showBar() {
   if (standalone || snoozed() || !(isIOS || isAndroid)) return;
   document.getElementById('installText').innerHTML = '<b>ثبّت تطبيق المؤسسة</b>افتح منصتك بلمسة من شاشة هاتفك';
   var go = document.getElementById('installGo'); go.style.display = ''; go.textContent = 'كيف؟';
-  setTimeout(function () { box.classList.add('show'); }, 4000);
+  (function wait() { if (splash.style.display === 'none') setTimeout(openPromo, 2000); else setTimeout(wait, 500); })();
 }
-function doInstall() { openGuide(); }
+function doInstall() { openPromo(); }
+// gs146: نافذة كبيرة تشجّع على التثبيت؛ أندرويد: تثبيت بنقرة واحدة
+var promo = document.getElementById('promo');
+function openPromo() {
+  if (standalone) { openGuide(); return; }
+  box.classList.remove('show');
+  if (inApp) { document.getElementById('pSub').innerHTML = 'أنت داخل تطبيق آخر الآن: انسخ الرابط وافتحه في ' + (isIOS ? 'Safari' : 'Chrome') + ' لتثبيته'; document.getElementById('pCopy').style.display = 'block'; }
+  promo.classList.add('show');
+}
+function closePromo(later) { promo.classList.remove('show'); if (later) snooze(); }
+function promoGo() {
+  if (deferred) { var d = deferred; d.prompt(); d.userChoice.then(function (c) { deferred = null; closePromo(c && c.outcome !== 'accepted'); }); return; }
+  closePromo(false); openGuide();
+}
+function copyLink() {
+  var u = 'https://app.talaba.org/', b = document.getElementById('pCopy');
+  try { navigator.clipboard.writeText(u).then(function () { b.textContent = 'نُسخ الرابط'; }); } catch (e) { b.textContent = u; }
+}
+
 window.addEventListener('beforeinstallprompt', function (e) {
   e.preventDefault(); deferred = e;
   var go = document.getElementById('installGo'); if (go) go.textContent = 'تثبيت';
 });
-window.addEventListener('appinstalled', function () { box.classList.remove('show'); closeGuide(); });
+window.addEventListener('appinstalled', function () { box.classList.remove('show'); closeGuide(); closePromo(false); });
 showBar();
 if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
 </script>
